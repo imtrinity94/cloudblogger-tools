@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 – 2026-12-02
+- Reverted the header and footer links to the hub's own (header: Blog, GitHub, light/dark switch; footer: © Mayank Goyal · cloudblogger.co.in with Blog, GitHub, npm, Googlish theme). Removed the copied blog menu, search button, hamburger menu, social icons and blog copyright line.
+- Kept the blog's styling from 1.3.0: header height, wordmark, menu font, buttons, footer type sizes, body text and headings.
+
 ## 1.3.0 – 2026-12-02
 - Header and footer rebuilt to match cloudblogger.co.in one-to-one (measured from the live Googlish theme):
   - Header 72px, wordmark 24px/500 with muted "| Tools" ending, centred nav (Latest, Articles, Quick posts, Orchestrator facts, Tools) at 17px/500 with Tools highlighted, search and light/dark buttons on the right, hamburger menu under 960px.
