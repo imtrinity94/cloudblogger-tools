@@ -19,20 +19,20 @@ TOOLS = [
          status=("npm", "npm"),
          desc="Let Claude and other AI agents build, test, run and export workflows and actions in VCF Operations Orchestrator 9.x, embedded or standalone. Full REST API access plus purpose-built workflow, action and script tools.",
          win=("claude · vcf-orchestrator", ['<span class="m">›</span> vro_find_workflows <span class="s">"Add NIC"</span>', '<span class="m">›</span> vro_run_script <span class="a">ES5</span>', '<span class="m">›</span> vro_export_package <span class="k">com.lab</span>']),
-         cmd="npx vcf-orchestrator-mcp setup",
+         cmd=["npm install -g vcf-orchestrator-mcp", 'vcf-orchestrator-mcp setup --url "https://<vcfa-host>" --org "<org-name>" --user "<local-admin>" --name "vRO-MCP" --insecure'],
          links=[("Read the post", "https://cloudblogger.co.in/2026/10/14/vcf-orchestrator-mcp-claude-for-vcf-operations-orchestrator/", "primary"),
                 ("GitHub", GH + "vcf-orchestrator-mcp", "gh"), ("npm", "https://www.npmjs.com/package/vcf-orchestrator-mcp", "npm")]),
     dict(id="vcf-automation-mcp", section="mcp", name="vcf-automation-mcp", kind="MCP server", color="violet", icon="t-cloud",
          status=("npm", "npm"),
          desc="One MCP tool per REST operation for VCF Automation 9, VM Apps and All Apps orgs: catalog, deployments, templates, projects, ABX, Event Broker, IaaS, custom forms and approvals. Optional read-only switch.",
          win=("claude · vcf-automation", ['<span class="m">›</span> catalog_get_catalog_items', '<span class="m">›</span> blueprint_validate_blueprint', '<span class="m">›</span> eventbroker_list_subscriptions']),
-         cmd="npx vcf-automation-mcp",
+         cmd=["npm install -g vcf-automation-mcp", 'vcf-automation-mcp setup --url "https://<vcfa-host>" --org "<org-name>" --user "<admin>" --name "VCFA-MCP" --insecure'],
          links=[("GitHub", GH + "vcf-automation-mcp", "primary-gh"), ("npm", "https://www.npmjs.com/package/vcf-automation-mcp", "npm")]),
     dict(id="vcf-ops-mpb-mcp", section="mcp", name="vcf-ops-mpb-mcp", kind="MCP server", color="teal", icon="t-ops",
          status=("npm", "npm"),
          desc="Drive the VCF Operations Management Pack Builder from any AI agent: design, test, verify, install and export management packs without clicking through the UI.",
          win=("claude · mpb", ['<span class="m">›</span> mpb_create_design', '<span class="m">›</span> mpb_test_source <span class="s">✓ 200</span>', '<span class="m">›</span> mpb_install']),
-         cmd="npx vcf-ops-mpb-mcp",
+         cmd="npx -y vcf-ops-mpb-mcp",
          links=[("GitHub", GH + "vcf-ops-mpb-mcp", "primary-gh"), ("npm", "https://www.npmjs.com/package/vcf-ops-mpb-mcp", "npm")]),
 
     # ---------- Web apps ----------
@@ -131,8 +131,10 @@ def badge_html(status):
 
 
 def cmd_html(cmd):
-    return (f'<div class="cmd"><code><span class="p">$ </span>{e(cmd)}</code>'
-            f'<button class="copy" type="button" data-copy="{e(cmd)}" aria-label="Copy command">'
+    lines = cmd if isinstance(cmd, list) else [cmd]
+    body = "".join(f'<span class="cmd__line"><span class="p">$ </span>{e(l)}</span>' for l in lines)
+    return (f'<div class="cmd"><code>{body}</code>'
+            f'<button class="copy" type="button" data-copy="{e(chr(10).join(lines))}" aria-label="Copy commands">'
             f'<svg class="i-copy"><use href="#i-copy"/></svg><svg class="i-done"><use href="#i-done"/></svg></button></div>')
 
 

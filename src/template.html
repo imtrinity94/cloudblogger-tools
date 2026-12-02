@@ -160,7 +160,9 @@ main { padding-bottom: 4rem; }
 .badge--npm { background: var(--cb-important-bg); color: var(--cb-important); }
 .badge--soon { background: var(--cb-caution-bg); color: var(--cb-caution); }
 .cmd { display: flex; align-items: center; gap: .5rem; background: var(--cb-code-bg); border: 1px solid var(--cb-line); border-radius: 10px; padding: .35rem .35rem .35rem .75rem; font-family: var(--mono); font-size: .8125rem; color: var(--cb-code-ink); }
-.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.cmd { align-items: flex-start; }
+.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-block: .3rem; line-height: 1.6; }
+.cmd__line { display: block; }
 .cmd code::-webkit-scrollbar { display: none; }
 .cmd code .p { color: var(--cb-code-muted); user-select: none; }
 .copy { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--cb-code-muted); cursor: pointer; transition: background-color .15s ease, color .15s ease; }

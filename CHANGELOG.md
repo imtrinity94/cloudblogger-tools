@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2 – 2026-12-02
+- vcf-orchestrator-mcp and vcf-automation-mcp cards now show the real install and one-time setup commands from their READMEs (global install, then `setup --url --org --user --name --insecure`). The copy button copies both lines.
+- vcf-ops-mpb-mcp card shows `npx -y vcf-ops-mpb-mcp` (its README has no setup command; it reads VCFOPS_* environment variables).
+
 ## 1.3.1 – 2026-12-02
 - Reverted the header and footer links to the hub's own (header: Blog, GitHub, light/dark switch; footer: © Mayank Goyal · cloudblogger.co.in with Blog, GitHub, npm, Googlish theme). Removed the copied blog menu, search button, hamburger menu, social icons and blog copyright line.
 - Kept the blog's styling from 1.3.0: header height, wordmark, menu font, buttons, footer type sizes, body text and headings.
