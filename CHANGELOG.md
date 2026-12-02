@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 – 2026-12-02
+- Header and footer rebuilt to match cloudblogger.co.in one-to-one (measured from the live Googlish theme):
+  - Header 72px, wordmark 24px/500 with muted "| Tools" ending, centred nav (Latest, Articles, Quick posts, Orchestrator facts, Tools) at 17px/500 with Tools highlighted, search and light/dark buttons on the right, hamburger menu under 960px.
+  - Footer: "Cloud Blogger" title, Orchestrator facts / Code from the blog / RSS feed links, the blog's seven social icons and its copyright line.
+- Body text 18px/1.75 and section headings 28–40px, as on the blog. Content width 1280px with 24px side padding.
+
 ## 1.2.0 – 2026-12-02
 - New "Archived" section at the end with vRODoc and WDT4vRO (compact, muted cards; WDT4vRO points to vRO Peekage). Archived tools are left out of the hero tiles and the tool count.
 

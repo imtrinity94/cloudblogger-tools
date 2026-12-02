@@ -21,8 +21,3 @@ Tools hub for Mayank Goyal's free VCF Orchestrator / VCF Automation tools, style
 4. Wait for the host to issue the SSL certificate.
 
 Fonts: Google Sans Flex / Google Sans Code under the SIL Open Font License (`src/OFL.txt`).
-
-## Releases
-
-Every release bumps the version in `CHANGELOG.md` and ships as `cloudblogger-tools-<version>.zip`.
-The GitHub social preview image is in `.github/social-preview.png` (1280×640).

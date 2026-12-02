@@ -33,7 +33,7 @@
 	--cb-code-bg: #f6f8fc; --cb-code-ink: #1f2430; --cb-code-muted: #6b7380;
 	--cb-shadow-sm: 0 1px 2px rgba(23, 34, 56, .06), 0 1px 3px rgba(23, 34, 56, .06);
 	--cb-shadow-lg: 0 2px 4px rgba(23, 34, 56, .04), 0 24px 56px -20px rgba(36, 56, 110, .28);
-	--cb-r-sm: 12px; --cb-r: 20px; --cb-r-lg: 28px; --cb-header-h: 64px;
+	--cb-r-sm: 12px; --cb-r: 20px; --cb-r-lg: 28px; --cb-header-h: 72px;
 	--font: "Google Sans Flex", "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	--mono: "Google Sans Code", ui-monospace, "SFMono-Regular", Consolas, monospace;
 	color-scheme: light;
@@ -74,35 +74,44 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--cb-header-h) + 1.25rem); -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--cb-canvas); color: var(--cb-ink-2); font: 400 1rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--cb-canvas); color: var(--cb-ink-2); font: 400 1.125rem/1.75 var(--font); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--cb-accent-soft); color: var(--cb-ink); }
 :where(a, button):focus-visible { outline: 2px solid var(--cb-accent); outline-offset: 3px; border-radius: 6px; }
 h1, h2, h3 { color: var(--cb-ink); text-wrap: balance; margin: 0; }
 a { color: var(--cb-accent-ink); }
-.wrap { width: min(1280px, 100% - 2.5rem); margin-inline: auto; }
+.wrap { width: min(1280px, 100% - 3rem); margin-inline: auto; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 code { font-family: var(--mono); }
 
 /* ---------- Header ---------- */
-.cb-header { position: sticky; top: 0; z-index: 50; background: var(--cb-canvas); min-height: var(--cb-header-h); display: flex; align-items: center; transition: box-shadow .2s ease; }
+/* Header: same measurements as the Googlish header on cloudblogger.co.in */
+.cb-header { position: sticky; top: 0; z-index: 50; background: var(--cb-canvas); min-height: var(--cb-header-h); padding: .6rem 0; display: flex; align-items: center; transition: box-shadow .2s ease; }
 .cb-header.is-scrolled { box-shadow: 0 1px 0 var(--cb-line), 0 6px 18px -12px rgba(23, 34, 56, .25); }
-.cb-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--cb-ink); font-size: 1.25rem; font-weight: 450; letter-spacing: -.01em; }
-.brand__mark { width: 30px; height: 30px; border-radius: 9px; background: var(--cb-gradient); display: grid; place-items: center; }
-.brand__mark svg { width: 18px; height: 18px; }
-.brand__sub { color: var(--cb-muted); font-weight: 400; }
-.brand__sep { color: var(--cb-line); font-weight: 300; }
-.nav { display: flex; align-items: center; gap: .25rem; }
-.nav a { color: var(--cb-muted); text-decoration: none; font-size: .9375rem; padding: .5rem .75rem; border-radius: 999px; transition: color .15s ease, background-color .15s ease; }
-.nav a:hover { color: var(--cb-ink); background: var(--cb-surface-2); }
-.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; border: 0; padding: 0; background: transparent; color: var(--cb-muted); cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.cb-header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.4rem; min-height: 50px; }
+.cb-wordmark { justify-self: start; display: inline-flex; align-items: baseline; font-size: 1.5rem; font-weight: 500; letter-spacing: -.025em; line-height: 1; color: var(--cb-ink); text-decoration: none; font-variation-settings: "opsz" 32; white-space: nowrap; }
+.cb-wordmark span { color: var(--cb-muted); font-weight: 400; }
+.cb-wordmark:hover span { color: var(--cb-accent-ink); }
+.nav { display: flex; align-items: center; gap: 1.75rem; }
+.nav a { color: var(--cb-muted); text-decoration: none; font-size: 1.0625rem; font-weight: 500; letter-spacing: -.005em; line-height: 1.75; padding-block: .35rem; transition: color .15s ease; }
+.nav a:hover { color: var(--cb-ink); }
+.nav a[aria-current="page"] { color: var(--cb-accent-ink); }
+.cb-header__tools { justify-self: end; display: flex; align-items: center; gap: .25rem; }
+.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; border: 0; padding: 0; background: transparent; color: var(--cb-muted); cursor: pointer; transition: background-color .15s ease, color .15s ease; text-decoration: none; }
 .icon-btn:hover { background: var(--cb-surface-2); color: var(--cb-ink); }
 .icon-btn svg { width: 20px; height: 20px; }
 .icon-sun { display: none; }
 :root[data-theme="dark"] .icon-sun { display: block; }
 :root[data-theme="dark"] .icon-moon { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .icon-sun { display: block; } :root:not([data-theme="light"]) .icon-moon { display: none; } }
-@media (max-width: 640px) { .nav .nav__text { display: none; } }
+.menu-btn { display: none; }
+@media (max-width: 960px) {
+	.cb-header .wrap { grid-template-columns: 1fr auto; }
+	.nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--cb-canvas); flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 1.5rem 1rem; box-shadow: 0 12px 24px -16px rgba(23, 34, 56, .35); }
+	.nav.is-open { display: flex; }
+	.nav a { font-size: 1.25rem; font-weight: 450; color: var(--cb-ink); padding: .8rem .25rem; border-bottom: 1px solid var(--cb-line); }
+	.menu-btn { display: inline-grid; }
+}
+@media (max-width: 480px) { .cb-wordmark { font-size: 1.25rem; } }
 
 /* ---------- Hero ---------- */
 .hero { background: var(--cb-hero); padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem); }
@@ -136,8 +145,8 @@ code { font-family: var(--mono); }
 main { padding-bottom: 4rem; }
 .section { padding-top: clamp(2.5rem, 5vw, 4rem); }
 .section__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-.section__head h2 { font-size: clamp(1.625rem, 2.6vw, 2.125rem); font-weight: 400; letter-spacing: -.015em; }
-.section__head p { margin: .35rem 0 0; color: var(--cb-muted); max-width: 62ch; }
+.section__head h2 { font-size: clamp(1.75rem, 2.6vw, 2.5rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
+.section__head p { margin: .5rem 0 0; color: var(--cb-muted); max-width: 62ch; font-size: 1rem; line-height: 1.75; }
 
 /* ---------- Tool cards ---------- */
 .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
@@ -241,13 +250,20 @@ main { padding-bottom: 4rem; }
 
 /* ---------- Callout + footer ---------- */
 .callout { margin-top: clamp(2.5rem, 5vw, 4rem); border-radius: var(--cb-r-lg); background: var(--cb-gradient-soft); padding: clamp(1.5rem, 4vw, 2.5rem); display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; }
-.callout h2 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); font-weight: 400; }
+.callout h2 { font-size: clamp(1.75rem, 2.6vw, 2.5rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
 .callout p { margin: .4rem 0 0; color: var(--cb-ink-2); max-width: 58ch; }
-.cb-footer { border-top: 1px solid var(--cb-line); padding: 2rem 0 2.5rem; font-size: .875rem; color: var(--cb-muted); }
-.cb-footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
-.cb-footer a { color: var(--cb-muted); text-decoration: none; }
-.cb-footer a:hover { color: var(--cb-ink); }
-.cb-footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+/* Footer: same layout as the Googlish footer on cloudblogger.co.in */
+.cb-footer { border-top: 1px solid var(--cb-line); padding: 2rem 0; color: var(--cb-muted); font-size: .9375rem; line-height: 1.75; }
+.cb-footer a { color: var(--cb-ink-2); text-decoration: none; }
+.cb-footer a:hover { color: var(--cb-accent-ink); }
+.cb-footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; }
+.cb-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.4rem; }
+.cb-footer__title { font-size: 1.25rem; font-weight: 500; letter-spacing: -.01em; }
+.cb-footer__social { display: flex; flex-wrap: wrap; gap: 1rem; }
+.cb-footer__social a { display: inline-grid; place-items: center; width: 30px; height: 30px; color: var(--cb-muted); }
+.cb-footer__social a:hover { color: var(--cb-ink); }
+.cb-footer__social svg { width: 24px; height: 24px; }
+.cb-footer__copy { margin: 1.25rem 0 0; font-size: .8125rem; line-height: 1.75; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 </style>
@@ -278,15 +294,19 @@ main { padding-bottom: 4rem; }
 
 <header class="cb-header" id="top">
 	<div class="wrap">
-		<a class="brand" href="https://cloudblogger.co.in/">CloudBlogger <span class="brand__sep">|</span> <span class="brand__sub">Tools</span></a>
-		<nav class="nav" aria-label="Main">
-			<a href="https://cloudblogger.co.in/"><span class="nav__text">Blog</span><span class="sr-only">CloudBlogger blog</span></a>
-			<a href="https://github.com/imtrinity94"><span class="nav__text">GitHub</span><span class="sr-only">GitHub profile</span></a>
-			<button class="icon-btn" id="themeToggle" type="button" aria-label="Switch light or dark mode">
-				<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-				<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-			</button>
+		<a class="cb-wordmark" href="https://cloudblogger.co.in/" aria-label="CloudBlogger Tools, blog home">CloudBlogger<span>&nbsp;| Tools</span></a>
+		<nav class="nav" id="siteNav" aria-label="Main">
+			<a href="https://cloudblogger.co.in/">Latest</a>
+			<a href="https://cloudblogger.co.in/category/article/">Articles</a>
+			<a href="https://cloudblogger.co.in/category/quick-post/">Quick posts</a>
+			<a href="https://cloudblogger.co.in/interesting-vro-facts/">Orchestrator facts</a>
+			<a href="https://tools.cloudblogger.co.in/" aria-current="page">Tools</a>
 		</nav>
+		<div class="cb-header__tools">
+			<a class="icon-btn" href="https://cloudblogger.co.in/?s=" aria-label="Search the blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+			<button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between light and dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+			<button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+		</div>
 	</div>
 </header>
 
@@ -357,13 +377,16 @@ main { padding-bottom: 4rem; }
 
 <footer class="cb-footer">
 	<div class="wrap">
-		<div>© <span id="yr">2026</span> Mayank Goyal · <a href="https://cloudblogger.co.in/">cloudblogger.co.in</a></div>
-		<nav aria-label="Footer">
-			<a href="https://cloudblogger.co.in/">Blog</a>
-			<a href="https://github.com/imtrinity94">GitHub</a>
-			<a href="https://www.npmjs.com/~imtrinity94">npm</a>
-			<a href="https://github.com/imtrinity94/googlish-wordpress-theme">Googlish theme</a>
-		</nav>
+		<div class="cb-footer__row">
+			<nav class="cb-footer__links" aria-label="Footer">
+				<a class="cb-footer__title" href="https://cloudblogger.co.in/">Cloud Blogger</a>
+				<a href="https://cloudblogger.co.in/interesting-vro-facts/">Orchestrator facts</a>
+				<a href="https://github.com/imtrinity94/cloudblogger.co.in/">Code from the blog</a>
+				<a href="https://cloudblogger.co.in/feed/">RSS feed</a>
+			</nav>
+			<div class="cb-footer__social"><a href="https://www.linkedin.com/in/mayankgoyal1994/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="https://x.com/imtrinity94" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L5 21H1.8l7.5-8.6L1.5 3H8l4.5 5.6zm-1.1 16.2h1.8L7.3 4.7H5.4z"/></svg></a><a href="https://www.youtube.com/@imtrinity94" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a><a href="https://github.com/imtrinity94" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a><a href="https://gitlab.com/imtrinity94/" aria-label="GitLab" title="GitLab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></a><a href="https://open.spotify.com/user/31nfxsb3fzkacd3gu5lfx5jz4tfu" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm5.05 15.86a.69.69 0 0 1-.94.23c-2.6-1.59-5.86-1.94-9.7-1.07a.69.69 0 1 1-.3-1.34c4.2-.96 7.82-.55 10.71 1.23.33.2.43.63.23.95zm1.35-3a.86.86 0 0 1-1.18.28c-2.97-1.83-7.5-2.36-11.02-1.29a.86.86 0 1 1-.5-1.64c4.02-1.22 9.02-.63 12.42 1.47.4.24.53.77.28 1.18zm.12-3.12C14.96 8.63 9.08 8.43 5.69 9.46a1.03 1.03 0 1 1-.6-1.97c3.9-1.18 10.37-.95 14.46 1.48a1.03 1.03 0 1 1-1.03 1.77z"/></svg></a><a href="https://paypal.me/imtrinity94" aria-label="Support on PayPal" title="Support on PayPal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></a></div>
+		</div>
+		<p class="cb-footer__copy">© 2021–<span id="yr">2026</span> Cloud Blogger is owned by Mayank Goyal. Product and brand names are trademarks of their respective holders.</p>
 	</div>
 </footer>
 
@@ -381,6 +404,8 @@ main { padding-bottom: 4rem; }
 		root.setAttribute('data-theme', next);
 		try { localStorage.setItem('cb-theme', next); } catch (e) {}
 	});
+	var menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('siteNav');
+	menuBtn.addEventListener('click', function () { var open = nav.classList.toggle('is-open'); menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); });
 	function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 4); }
 	window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 	document.getElementById('yr').textContent = new Date().getFullYear();
