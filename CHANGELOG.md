@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.3 – 2026-12-09
+- VCFA Ledger card: now covers All Apps orgs as well as VM Apps (description and tool-window art updated).
+
 ## 1.3.2 – 2026-12-02
 - vcf-orchestrator-mcp and vcf-automation-mcp cards now show the real install and one-time setup commands from their READMEs (global install, then `setup --url --org --user --name --insecure`). The copy button copies both lines.
 - vcf-ops-mpb-mcp card shows `npx -y vcf-ops-mpb-mcp` (its README has no setup command; it reads VCFOPS_* environment variables).
