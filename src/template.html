@@ -126,7 +126,7 @@ code { font-family: var(--mono); }
 .mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
 .tile { --t: var(--cb-gradient); display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; aspect-ratio: 1 / .82; padding: .9rem; border-radius: 18px; background: var(--t); color: #fff; text-decoration: none; box-shadow: 0 10px 24px -14px var(--tg, rgba(0,0,0,.4)); transition: transform .2s ease, box-shadow .2s ease; position: relative; overflow: hidden; }
 .tile::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.28), transparent 55%); pointer-events: none; }
-.tile:first-child { grid-column: span 2; aspect-ratio: auto; }
+.tile--wide { grid-column: span 2; aspect-ratio: auto; }
 .tile:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -14px var(--tg, rgba(0,0,0,.5)); }
 .tile__ic { width: 2.25rem; height: 2.25rem; border-radius: 11px; background: rgba(255,255,255,.95); color: #1b1d22; display: grid; place-items: center; }
 .tile__ic svg { width: 1.15rem; height: 1.15rem; }
@@ -284,6 +284,7 @@ main { padding-bottom: 4rem; }
 	<symbol id="t-lens" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5l2 2h9v11a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 18z"/><circle cx="13" cy="13" r="2.6"/><path d="M15 15l2.2 2.2"/></symbol>
 	<symbol id="t-resize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
 	<symbol id="t-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9.5 12l-1.5 2 1.5 2M14.5 12l1.5 2-1.5 2"/></symbol>
+	<symbol id="t-editor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M8 13l-2 2 2 2M12 17h5M11 13h6"/></symbol>
 	<symbol id="t-ops" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></symbol>
 </svg>
 

@@ -69,6 +69,11 @@ TOOLS = [
          desc="Adds a button to the vRO (VCF Orchestrator) code editor: Maximize to give your script the whole screen, Restore to put it back. Small fix, big difference when editing long actions.",
          win=("Orchestrator · Script", ['<span class="k">var</span> vms = <span class="a">VcPlugin</span>.getAllVirtualMachines();', '<span class="m">…</span>', '<span class="s">[ ⤢ Maximize ]</span>  <span class="m">[ Restore ]</span>']),
          links=[("Add to Chrome", "https://chromewebstore.google.com/detail/vro-code-editor-resizer/gbgologffcmhapnjimcpipiljeaadgpf", "primary"), ("Read the post", "https://cloudblogger.co.in/2026/01/22/new-release-vro-code-editor-resizer-2-0-0-chrome-plugin/", "post")]),
+    dict(id="cloudblogger-editor", section="apps", name="Cloudblogger Editor", kind="Web app", color="violet", icon="t-editor",
+         status=("Live", "live"),
+         desc="A VCF Operations Orchestrator 9.1 script console that runs your JavaScript on the real Rhino 1.9.1 engine, in the browser. Mocked vRO APIs, an API explorer and autocomplete for 12 plug-ins. Nothing is sent to a server.",
+         win=("Cloudblogger Editor · Rhino 1.9.1", ['<span class="k">var</span> vm = <span class="a">VcPlugin</span>.getAllVirtualMachines()[0];', '<span class="a">System</span>.log(vm.name);', '<span class="s">[info] web-01</span>  <span class="m">· 12 ms</span>']),
+         links=[("Open the editor", "https://cloudblogger-editor.vercel.app/", "primary"), ("GitHub", GH + "cloudblogger-editor", "gh")]),
     dict(id="vcfa-lld-studio", section="apps", name="VCFA LLD Studio", kind="Design tool", color="orange", icon="t-design",
          status=("Live", "live"),
          desc="Answer requirement questions, pick VCF and VCF Automation design decisions, and export an Excel design reference sheet to write a low-level design from.",
@@ -200,7 +205,8 @@ def main():
 		<div class="section__head"><div><h2 id="{sid}-h">{e(title)}</h2><p>{e(sub)}</p></div></div>
 		<div class="grid">{cards}</div>
 	</section>''')
-    mosaic = "".join(f'<a class="tile c-{t['color']}" href="#{t['id']}"><span class="tile__ic"><svg><use href="#{t['icon']}"/></svg></span><span class="tile__name">{e(t['name'])}</span></a>' for t in TOOLS if t["section"] != "archive")
+    active = [t for t in TOOLS if t["section"] != "archive"]
+    mosaic = "".join(f'<a class="tile c-{t['color']}{' tile--wide' if i == 0 and len(active) % 3 == 2 else ''}" href="#{t['id']}"><span class="tile__ic"><svg><use href="#{t['icon']}"/></svg></span><span class="tile__name">{e(t['name'])}</span></a>' for i, t in enumerate(active))
     jump = "".join(f'<a href="#{sid}">{e(title)}</a>' for sid, title, _ in SECTIONS if sid != "archive")
     out = (tpl.replace("{{FONT_FLEX}}", fonts["FLEX"]).replace("{{FONT_CODE}}", fonts["CODE"])
               .replace("{{COUNT_ALL}}", str(sum(1 for t in TOOLS if t["section"] != "archive")))

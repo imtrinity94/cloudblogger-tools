@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 – 2026-12-09
+- New tool in Web apps: Cloudblogger Editor (vRO 9.1 script console on the real Rhino 1.9.1 engine), linked to cloudblogger-editor.vercel.app and its GitHub repo.
+- Hero tile grid only widens the first tile when the tool count needs it, so 12 tools fill four even rows.
+
 ## 1.3.3 – 2026-12-09
 - VCFA Ledger card: now covers All Apps orgs as well as VM Apps (description and tool-window art updated).
 
